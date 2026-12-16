@@ -1,0 +1,23 @@
+name: Fedora Shell
+version: "1.0.0"
+slug: fedora_shell
+description: Fedora command line with a persistent home and a browser terminal.
+url: https://github.com/Locoxella/ha-fedora-container/tree/main/fedora_shell
+arch:
+  - amd64
+  - aarch64
+image: ghcr.io/locoxella/ha-fedora-container
+init: true
+startup: application
+boot: manual
+ingress: true
+ingress_port: 8099
+panel_admin: true
+panel_icon: mdi:console
+backup: cold
+options:
+  username: shell
+  uid: 1000
+schema:
+  username: "match(^[a-z_][a-z0-9_-]{0,30}$)"
+  uid: "int(1000,60000)"
